@@ -1,0 +1,33 @@
+name: "新场景提案 / 功能建议"
+description: "建议新的程序化工程场景（Track 1–3）、领域求解器或框架能力增强"
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: "所属方向 / 模块"
+      options:
+        - "Track 1 — 精密机械机构与运动学（bkit.mech）"
+        - "Track 2 — 电磁 / 物理场可视化（bkit.fields）"
+        - "Track 3 — 程序化建筑 / 百万面实例化生成（bkit.procedural）"
+        - "核心框架 / 渲染管线 / CLI & MCP 体验"
+        - "文档与工程治理"
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: "背景与目标"
+      description: "为什么需要这个场景或能力？希望解决什么视觉或工程问题？"
+    validations:
+      required: true
+
+  - type: textarea
+    id: spec
+    attributes:
+      label: "设计方案与离线验收判据"
+      description: "说明核心数学模型、独立可播 .blend 烘焙策略及离线 pytest 断言思路。"
+    validations:
+      required: true

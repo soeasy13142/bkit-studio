@@ -1,0 +1,46 @@
+name: "问题反馈 / 复现故障"
+description: "反馈 bkit 框架、场景生成脚本、Blender 版本兼容、Cycles 渲染或 MCP 协作中的问题"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: layer
+    attributes:
+      label: "涉及层级 / 模块"
+      options:
+        - "L0 核心安全与空间体检（safe_bpy / geometry / spatial / runtime）"
+        - "L1 通用原语、材质与动画管线（mesh / materials / studio / anim）"
+        - "L2 离线数学求解器（mech / fields / procedural）"
+        - "L3 场景注册表、渲染与 CLI（registry / render / cli）"
+        - "场景作品（planetary_gearbox / phased_array / brass_orrery）"
+        - "文档与 MCP 协作工作流"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "问题描述"
+      description: "清晰描述观察到的异常现象与预期结果。"
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: "运行环境信息（请附上 uv run bkit doctor 输出）"
+      placeholder: |
+        - OS: Windows 11 / Ubuntu 24.04 / macOS
+        - Blender 版本: 5.3.1 / 4.2 LTS
+        - GPU / Cycles 后端: OPTIX / CUDA / CPU
+        - Python / uv 版本:
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "复现命令与日志"
+      description: "附上复现步骤、CLI 命令或 pytest 输出（请勿包含本机敏感路径或凭据）。"
+    validations:
+      required: false
