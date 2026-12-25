@@ -1,0 +1,1 @@
+"""MCP showcase scene package."""

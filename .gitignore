@@ -1,0 +1,36 @@
+# Python / uv / pytest
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+.venv/
+dist/
+build/
+
+# Local agent planning & scratch artifacts
+.superpowers/
+docs/superpowers/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Blender backups & temp files
+*.blend1
+*.blend2
+*.blend@
+*.crash.txt
+*.bak
+
+# Generated artifacts & caches (keep directory placeholders)
+checkpoints/*
+!checkpoints/.gitkeep
+outputs/*
+!outputs/.gitkeep
+assets/cache/*
+!assets/cache/.gitkeep
