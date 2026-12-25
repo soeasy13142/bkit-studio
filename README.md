@@ -19,11 +19,11 @@
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="./docs/media/planetary_gearbox_loop.gif" alt="二级 16:1 精密行星减速齿轮箱 120 帧 Cycles OptiX 无缝循环动画" width="100%" /><br />
+      <img src="./docs/media/planetary_gearbox_loop.webp" alt="二级 16:1 精密行星减速齿轮箱 120 帧 Cycles OptiX 无缝循环动画" width="100%" /><br />
       <sub><b>旗舰 ① · 精密二级行星减速齿轮箱（16:1）</b><br />零根切渐开线啮合（<code>0/504</code> 干涉）→ 分级爆炸与 3D 标注 → 平滑回装</sub>
     </td>
     <td width="50%" align="center">
-      <img src="./docs/media/phased_array_loop.gif" alt="8x8 相控阵电磁波束成形 120 帧 3D 电子扫描循环动画" width="100%" /><br />
+      <img src="./docs/media/phased_array_loop.webp" alt="8x8 相控阵电磁波束成形 120 帧 3D 电子扫描循环动画" width="100%" /><br />
       <sub><b>旗舰 ② · 8×8 相控阵电磁波束成形（±36°）</b><br />向量化 NumPy <code>|AF(θ,φ)|²</code> → 62 个独立 Shape Keys + 64 通道相位矩阵</sub>
     </td>
   </tr>
@@ -48,7 +48,7 @@
 | **L0–L3 工程框架内核** | **`4,235 行`** 模块化框架（`16` 个模块，总仓库 **`7,220 行`**），运行时仅依赖 Python 3.11+ 标准库 + Blender 内置 `numpy`；原生兼容 **Blender `4.2 LTS – 5.3.1`**（含 5.x Slotted Actions / VSE `strips` / 无关界面语言 `node.type`） | [`src/bkit/`](./src/bkit/) · [`docs/architecture.md`](./docs/architecture.md) |
 | **旗舰 ① · 二级行星齿轮箱** | 二级 `16:1` 精密减速器（`135` 对象 / `84` 网格 / `78,956` 面），一级 `m=3.8 mm`（3 行星轮）× 二级 `m=4.6 mm`（4 黄铜行星轮）；2D 全相位齿面啮合检测 **`0 / 504` 干涉**；`120` 帧 `@ 24fps` 闭环爆炸与 3D 工程标注 | [`scenes/planetary_gearbox/`](./scenes/planetary_gearbox/build.py) · [`bkit.mech`](./src/bkit/mech.py) |
 | **旗舰 ② · 8×8 相控阵电磁场** | `8×8` 沉金微带阵列（`d = 0.5λ` / `135` 对象 / `15,802` 面 / 64 通道实时相位柱）；向量化 NumPy 求解 `|AF(θ,φ)|²` 烘焙为 **`62` 个独立 Shape Keys** + `14` 节点径向等离子体着色器；$\pm 36^\circ$ Lissajous 扫描主瓣指向误差 **`0.18°–0.67°`** | [`scenes/phased_array/`](./scenes/phased_array/build.py) · [`bkit.fields`](./src/bkit/fields.py) |
-| **Cycles OptiX 实机渲染** | 本机 **Blender `5.3.1` + Cycles `GPU / OPTIX` + `AgX`** 全量通过 `bkit doctor`；产出 `2048×1152`（160 spp）2K 海报、`1280×720` × 120 帧循环 GIF/MP4、四视角验真拼图与 `1920×1080` `brass_orrery` 静帧（`12 s`） | [`docs/media/`](./docs/media/) · [`bkit.render`](./src/bkit/render.py) |
+| **Cycles OptiX 实机渲染** | 本机 **Blender `5.3.1` + Cycles `GPU / OPTIX` + `AgX`** 全量通过 `bkit doctor`；产出 `2048×1152`（160 spp）2K 海报、`1280×720` × 120 帧循环 WebP/MP4、四视角验真拼图与 `1920×1080` `brass_orrery` 静帧（`12 s`） | [`docs/media/`](./docs/media/) · [`bkit.render`](./src/bkit/render.py) |
 | **离线自动化回归与 CI** | 零 Blender 依赖离线 `pytest` 套件覆盖渐开线零干涉、相控阵指向、世界 AABB 审计、爆炸曲线与 4.x/5.x 动作插值，**`34 / 34 PASSED`**，`ruff` **`0` 告警**，GitHub Actions CI 全绿 | [`tests/`](./tests/) · [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) |
 
 ---
@@ -136,18 +136,18 @@ def set_action_interpolation(obj: Any, interpolation: str = "LINEAR") -> int:
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="./docs/media/planetary_gearbox_closed.png" alt="行星减速齿轮箱闭合剖切啮合视图（2K Cycles OptiX）" width="100%" /><br />
+      <img src="./docs/media/planetary_gearbox_closed.webp" alt="行星减速齿轮箱闭合剖切啮合视图（2K Cycles OptiX）" width="100%" /><br />
       <sub><b>闭合剖切啮合视图（2K Cycles OptiX · 160 spp · Frame 18）</b><br />透过 120° 光学折射亚克力罩清晰展示双级行星齿系与球轴承</sub>
     </td>
     <td width="50%" align="center">
-      <img src="./docs/media/planetary_gearbox_exploded.png" alt="行星减速齿轮箱分级爆炸拆解与 3D 工程标注（2K Cycles OptiX）" width="100%" /><br />
+      <img src="./docs/media/planetary_gearbox_exploded.webp" alt="行星减速齿轮箱分级爆炸拆解与 3D 工程标注（2K Cycles OptiX）" width="100%" /><br />
       <sub><b>分级爆炸拆解 + 3D 工程标注（2K Cycles OptiX · 160 spp · Frame 76）</b><br /><code>ExplodeRig</code> 4 级轴/径向展开同步联动 <code>CalloutRig</code> 工程参数标牌</sub>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="./docs/media/blender_gui_planetary_gearbox.png" alt="Blender 5.3.1 实机界面：行星齿轮箱第 76 帧爆炸态、Outliner 装配树与 120 帧 Timeline" width="96%" />
+  <img src="./docs/media/blender_gui_planetary_gearbox.webp" alt="Blender 5.3.1 实机界面：行星齿轮箱第 76 帧爆炸态、Outliner 装配树与 120 帧 Timeline" width="96%" />
   <br />
   <sub><b>Blender <code>5.3.1</code> 实机 GUI 界面实拍（双击 <code>planetary_gearbox.blend</code> 原生打开）</b>：中部视口实时呈现第 <code>76</code> 帧爆炸装配与 3D 标注；右侧 Outliner 清晰展示 <code>Stage1_HighSpeed</code> / <code>Stage2_HighTorque</code> / <code>Callouts</code> 等 6 组集合，Properties 实时可见 <code>Stage2_CarrierExplode</code> 关键帧驱动的绿色位移 <code>Z = 0.114 m</code>；底部 <code>1–120</code> 帧时间轴可直接按空格离线播放</sub>
 </p>
@@ -156,7 +156,7 @@ def set_action_interpolation(obj: Any, interpolation: str = "LINEAR") -> int:
 <summary>展开查看四视角空间验真拼图（<code>bkit.inspect</code> Hero / Output Axial / Top / Rear）</summary>
 <br />
 <p align="center">
-  <img src="./docs/media/planetary_gearbox_multiview.png" alt="行星齿轮箱四视角空间验真拼图" width="96%" />
+  <img src="./docs/media/planetary_gearbox_multiview.webp" alt="行星齿轮箱四视角空间验真拼图" width="96%" />
   <br />
   <sub><b>四视角自动空间验真</b>：通过 <code>uv run bkit render planetary_gearbox --mode multiview</code> 一键输出主视、输出轴向、顶视剖切与背视，用于生产渲染前快速排查接地、干涉与端盖对齐</sub>
 </p>
@@ -202,19 +202,19 @@ return bool(np.any(~inside_bore))
 | **独立可播形变与着色管线** | 120 帧周期 3D Lissajous “8 字形”轨迹（最大偏扫 $\pm 36^\circ$，$f_1 \equiv f_{121}$ 严密闭环）烘焙为 **`62` 个顺序 Shape Keys**（`Basis` + `F_001..F_121` 步长 2 三角交叉淡入）+ `5` 层行进波前环 | 搭配 **`14` 节点 `EMPlasmaLobe` 物体空间径向长度着色器**，打开 `.blend` 按空格原生实时形变 ✅ |
 
 <p align="center">
-  <img src="./docs/media/phased_array_hero.png" alt="8x8 相控阵电磁波束成形 2K Cycles OptiX 静帧主图" width="94%" />
+  <img src="./docs/media/phased_array_hero.webp" alt="8x8 相控阵电磁波束成形 2K Cycles OptiX 静帧主图" width="94%" />
   <br />
   <sub><b>2K Cycles OptiX 主视图（<code>2048×1152</code> · 160 spp · Frame 22）</b>：8×8 沉金微带阵列、64 通道实时移相高度柱、极坐标仰角校准弧、5 层行进波前与 3D 全息主瓣/旁瓣方向图</sub>
 </p>
 
 <p align="center">
-  <img src="./docs/media/phased_array_beam_sweep.png" alt="8x8 相控阵 4 关键帧 3D Lissajous 波束扫描轨迹与实测主瓣指向精度" width="96%" />
+  <img src="./docs/media/phased_array_beam_sweep.webp" alt="8x8 相控阵 4 关键帧 3D Lissajous 波束扫描轨迹与实测主瓣指向精度" width="96%" />
   <br />
   <sub><b>3D Lissajous 电子波束扫描四关键帧实测（F001 / F022 / F060 / F090）</b>：依次呈现 <code>(33.7°, 0.0°)</code> → <code>(23.9°, 51.6°)</code> → <code>(33.7°, 184.2°)</code> → 近法向 <code>(2.9°, 125.3°)</code> 的平滑波束偏扫、旁瓣重构与 64 通道相位梯度联动</sub>
 </p>
 
 <p align="center">
-  <img src="./docs/media/blender_gui_phased_array.png" alt="Blender 5.3.1 实机界面：相控阵视口、62 个 Shape Keys 列表与 14 节点 EMPlasmaLobe 径向等离子体着色器" width="96%" />
+  <img src="./docs/media/blender_gui_phased_array.webp" alt="Blender 5.3.1 实机界面：相控阵视口、62 个 Shape Keys 列表与 14 节点 EMPlasmaLobe 径向等离子体着色器" width="96%" />
   <br />
   <sub><b>Blender <code>5.3.1</code> 实机 GUI 界面实拍（<code>phased_array.blend</code> · Frame 22）</b>：上方 3D 视口展示波束与硬件；下方 Shader Editor 完整呈现 <code>EMPlasmaLobe</code> 14 节点物体空间径向等离子体链路（<code>Texture Coordinate → Vector Math(LENGTH) → Map Range → Color Ramp → Emission / Transparent</code>）；右侧 Object Data 面板可见 <code>RadiationLobe_3D</code> 的 62 个独立 <b>Shape Keys</b>（当前 <code>F_021 = 0.50</code> 绿色关键帧插值中）</sub>
 </p>
@@ -223,7 +223,7 @@ return bool(np.any(~inside_bore))
 <summary>展开查看相控阵四视角空间验真拼图（<code>bkit.inspect</code> Hero / Side / Top / Rear）</summary>
 <br />
 <p align="center">
-  <img src="./docs/media/phased_array_multiview.png" alt="8x8 相控阵四视角空间验真拼图" width="96%" />
+  <img src="./docs/media/phased_array_multiview.webp" alt="8x8 相控阵四视角空间验真拼图" width="96%" />
   <br />
   <sub><b>四视角自动空间验真</b>：清晰核验 M6 光学面包板接地（<code>Z = 0</code>）、8×8 沉金阵元对称布局、8 枚镀金六角 SMA 端口与 64 通道相位柱位置关系</sub>
 </p>
@@ -264,7 +264,7 @@ def compute_array_factor_grid(spec, theta, phi, theta0, phi0) -> np.ndarray:
 <summary>展开查看入门示例场景：<code>brass_orrery</code> 黄铜机械太阳系仪（1080p Cycles OptiX · 128 spp）</summary>
 <br />
 <p align="center">
-  <img src="./docs/media/brass_orrery_hero.png" alt="黄铜机械太阳系仪与建筑师书桌 1080p Cycles OptiX 渲染" width="90%" />
+  <img src="./docs/media/brass_orrery_hero.webp" alt="黄铜机械太阳系仪与建筑师书桌 1080p Cycles OptiX 渲染" width="90%" />
   <br />
   <sub><b><code>brass_orrery</code>（<code>example</code> 级场景 · <code>929</code> 行纯代码）</b>：展示 <code>bkit</code> 空间接地体检、程序化齿轮与行星轨道动画及 MCP 热重载，本机 Cycles OptiX（<code>1920×1080</code> / 128 spp）仅需 <code>12 s</code> 完成渲染</sub>
 </p>

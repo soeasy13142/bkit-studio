@@ -19,11 +19,11 @@
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="./docs/media/planetary_gearbox_loop.gif" alt="Precision Two-Stage 16:1 Planetary Gearbox 120-Frame Seamless Cycles OptiX Loop" width="100%" /><br />
+      <img src="./docs/media/planetary_gearbox_loop.webp" alt="Precision Two-Stage 16:1 Planetary Gearbox 120-Frame Seamless Cycles OptiX Loop" width="100%" /><br />
       <sub><b>Flagship 1 · Precision Two-Stage Planetary Gearbox (16:1)</b><br />Zero-undercut involute meshing (<code>0/504</code> interferences) → staged explosion &amp; 3D callouts → smooth reassembly</sub>
     </td>
     <td width="50%" align="center">
-      <img src="./docs/media/phased_array_loop.gif" alt="8x8 Phased Array Electromagnetic Beamforming 120-Frame 3D Steering Loop" width="100%" /><br />
+      <img src="./docs/media/phased_array_loop.webp" alt="8x8 Phased Array Electromagnetic Beamforming 120-Frame 3D Steering Loop" width="100%" /><br />
       <sub><b>Flagship 2 · 8×8 Phased-Array EM Beamforming (±36°)</b><br />Vectorized NumPy <code>|AF(θ,φ)|²</code> → 62 standalone Shape Keys + 64-channel live phase matrix</sub>
     </td>
   </tr>
@@ -48,7 +48,7 @@ Rather than brittle one-off scripts, every gear ratio, tooth clearance guarantee
 | **L0–L3 Core Framework** | **`4,235 LOC`** across `16` modules (`7,220 LOC` total repo); runtime depends only on Python 3.11+ stdlib + Blender's bundled `numpy`; verified across **Blender `4.2 LTS – 5.3.1`** (Slotted Actions, VSE `strips`, locale-safe `node.type`) | [`src/bkit/`](./src/bkit/) · [`docs/architecture.md`](./docs/architecture.md) |
 | **Flagship 1 · 16:1 Planetary Gearbox** | Stepped two-stage reducer (`135` objects / `84` meshes / `78,956` polys): Stage 1 `m=3.8 mm` (3 planets) × Stage 2 `m=4.6 mm` (4 brass planets); 2D full-phase tooth interference audit **`0 / 504` hits**; `120f @ 24fps` seamless explosion & 3D callouts | [`scenes/planetary_gearbox/`](./scenes/planetary_gearbox/build.py) · [`bkit.mech`](./src/bkit/mech.py) |
 | **Flagship 2 · 8×8 Phased-Array EM** | `8×8` immersion-gold patch array (`d = 0.5λ` / `135` objects / `15,802` polys / 64-ch live phase pillars); vectorized NumPy `|AF(θ,φ)|²` baked into **`62` standalone Shape Keys** + `14`-node radial plasma shader; ±36° Lissajous pointing error **`0.18°–0.67°`** | [`scenes/phased_array/`](./scenes/phased_array/build.py) · [`bkit.fields`](./src/bkit/fields.py) |
-| **Cycles OptiX Production Media** | Verified on **Blender `5.3.1` + Cycles `GPU / OPTIX` + `AgX`** via `bkit doctor`; produces `2048×1152` (160 spp) posters, `1280×720` × 120f GIF/MP4 loops, 4-angle multiview sheets, and `1080p` `brass_orrery` still (`12 s`) | [`docs/media/`](./docs/media/) · [`bkit.render`](./src/bkit/render.py) |
+| **Cycles OptiX Production Media** | Verified on **Blender `5.3.1` + Cycles `GPU / OPTIX` + `AgX`** via `bkit doctor`; produces `2048×1152` (160 spp) posters, `1280×720` × 120f WebP/MP4 loops, 4-angle multiview sheets, and `1080p` `brass_orrery` still (`12 s`) | [`docs/media/`](./docs/media/) · [`bkit.render`](./src/bkit/render.py) |
 | **Offline Regression & CI** | Zero-Blender offline `pytest` suite covering involute interference, RF beam peak alignment, world AABB audit, explosion curves, and 4.x/5.x action APIs: **`34 / 34 PASSED`**, `ruff` **`0` issues**, GitHub Actions CI green | [`tests/`](./tests/) · [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) |
 
 ---
@@ -136,18 +136,18 @@ Generated entirely by [`bkit.mech`](./src/bkit/mech.py) and [`scenes/planetary_g
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="./docs/media/planetary_gearbox_closed.png" alt="Planetary Gearbox Closed Cutaway Meshing (2K Cycles OptiX)" width="100%" /><br />
+      <img src="./docs/media/planetary_gearbox_closed.webp" alt="Planetary Gearbox Closed Cutaway Meshing (2K Cycles OptiX)" width="100%" /><br />
       <sub><b>Closed Cutaway Meshing (2K Cycles OptiX · 160 spp · Frame 18)</b><br />120° refractive optical acrylic canopy revealing dual-stage involute meshing and ball bearings</sub>
     </td>
     <td width="50%" align="center">
-      <img src="./docs/media/planetary_gearbox_exploded.png" alt="Planetary Gearbox Staged Exploded View and 3D Callouts (2K Cycles OptiX)" width="100%" /><br />
+      <img src="./docs/media/planetary_gearbox_exploded.webp" alt="Planetary Gearbox Staged Exploded View and 3D Callouts (2K Cycles OptiX)" width="100%" /><br />
       <sub><b>Staged Exploded View &amp; 3D Callouts (2K Cycles OptiX · 160 spp · Frame 76)</b><br />4-stage axial + radial <code>ExplodeRig</code> expansion synchronized with <code>CalloutRig</code> specs</sub>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="./docs/media/blender_gui_planetary_gearbox.png" alt="Blender 5.3.1 Live GUI: Planetary Gearbox Frame 76 Exploded View, Outliner Hierarchy, and 120-Frame Timeline" width="96%" />
+  <img src="./docs/media/blender_gui_planetary_gearbox.webp" alt="Blender 5.3.1 Live GUI: Planetary Gearbox Frame 76 Exploded View, Outliner Hierarchy, and 120-Frame Timeline" width="96%" />
   <br />
   <sub><b>Blender <code>5.3.1</code> Live GUI Capture (native <code>planetary_gearbox.blend</code>)</b>: Viewport at Frame <code>76</code> exploded plateau with 3D callouts; right Outliner showing all 6 structured collections and live keyframed <code>Stage2_CarrierExplode</code> transform (<code>Z = 0.114 m</code>); bottom <code>1–120</code> timeline ready for immediate Spacebar playback</sub>
 </p>
@@ -156,7 +156,7 @@ Generated entirely by [`bkit.mech`](./src/bkit/mech.py) and [`scenes/planetary_g
 <summary>Expand 4-Angle Multi-View Spatial Audit Contact Sheet (<code>bkit.inspect</code> Hero / Output Axial / Top / Rear)</summary>
 <br />
 <p align="center">
-  <img src="./docs/media/planetary_gearbox_multiview.png" alt="Planetary Gearbox 4-Angle Spatial Audit Contact Sheet" width="96%" />
+  <img src="./docs/media/planetary_gearbox_multiview.webp" alt="Planetary Gearbox 4-Angle Spatial Audit Contact Sheet" width="96%" />
   <br />
   <sub><b>Multi-View Spatial Verification</b>: Generated via <code>uv run bkit render planetary_gearbox --mode multiview</code> to verify grounding, cutaway alignment, and flange symmetry prior to 2K production renders</sub>
 </p>
@@ -200,19 +200,19 @@ Built by [`bkit.fields`](./src/bkit/fields.py) and [`scenes/phased_array/build.p
 | **Standalone Shape Keys & Plasma Shader** | Periodic 120-frame 3D Lissajous figure-8 trajectory (±36° elevation, exact $f_1 \equiv f_{121}$ closure) baked into **`62` Shape Keys** (`Basis` + `F_001..F_121` step-2 triangular cross-fade) + `5` propagating wavefront shells | **`14`-node `EMPlasmaLobe`** Object-space radial shader renders live gain-to-color mapping natively in Blender GUI ✅ |
 
 <p align="center">
-  <img src="./docs/media/phased_array_hero.png" alt="8x8 Phased Array Electromagnetic Beamforming 2K Cycles OptiX Hero Render" width="94%" />
+  <img src="./docs/media/phased_array_hero.webp" alt="8x8 Phased Array Electromagnetic Beamforming 2K Cycles OptiX Hero Render" width="94%" />
   <br />
   <sub><b>2K Cycles OptiX Hero Still (<code>2048×1152</code> · 160 spp · Frame 22)</b>: 8×8 immersion-gold patch array, 64-channel live phase-shifter telemetry pillars, polar calibration dome, 5 propagating wavefronts, and 3D radiation main/sidelobe pattern</sub>
 </p>
 
 <p align="center">
-  <img src="./docs/media/phased_array_beam_sweep.png" alt="8x8 Phased Array 4-Keyframe 3D Lissajous Beam Steering Sweep" width="96%" />
+  <img src="./docs/media/phased_array_beam_sweep.webp" alt="8x8 Phased Array 4-Keyframe 3D Lissajous Beam Steering Sweep" width="96%" />
   <br />
   <sub><b>3D Lissajous Electronic Beam Steering Across 4 Keyframes (F001 / F022 / F060 / F090)</b>: Commanded steering <code>(33.7°, 0.0°)</code> → <code>(23.9°, 51.6°)</code> → <code>(33.7°, 184.2°)</code> → near-broadside <code>(2.9°, 125.3°)</code> with synchronized sidelobe reshaping and 64-channel phase gradient</sub>
 </p>
 
 <p align="center">
-  <img src="./docs/media/blender_gui_phased_array.png" alt="Blender 5.3.1 Live GUI: Phased Array Viewport, 62 Shape Keys List, and 14-Node EMPlasmaLobe Shader Graph" width="96%" />
+  <img src="./docs/media/blender_gui_phased_array.webp" alt="Blender 5.3.1 Live GUI: Phased Array Viewport, 62 Shape Keys List, and 14-Node EMPlasmaLobe Shader Graph" width="96%" />
   <br />
   <sub><b>Blender <code>5.3.1</code> Live GUI Capture (<code>phased_array.blend</code> · Frame 22)</b>: Top 3D Viewport showing live steered lobe; bottom Shader Editor displaying all 14 nodes of the <code>EMPlasmaLobe</code> Object-space radial shader (<code>Texture Coordinate → Vector Math(LENGTH) → Map Range → Color Ramp → Emission / Transparent</code>); right Object Data panel inspecting the 62 standalone <b>Shape Keys</b> (<code>F_021 = 0.50</code> active cross-fade)</sub>
 </p>
@@ -221,7 +221,7 @@ Built by [`bkit.fields`](./src/bkit/fields.py) and [`scenes/phased_array/build.p
 <summary>Expand Phased-Array 4-Angle Multi-View Spatial Audit Contact Sheet (<code>bkit.inspect</code>)</summary>
 <br />
 <p align="center">
-  <img src="./docs/media/phased_array_multiview.png" alt="8x8 Phased Array 4-Angle Spatial Audit Contact Sheet" width="96%" />
+  <img src="./docs/media/phased_array_multiview.webp" alt="8x8 Phased Array 4-Angle Spatial Audit Contact Sheet" width="96%" />
   <br />
   <sub><b>Multi-View Spatial Verification</b>: Confirms M6 optical breadboard grounding (<code>Z = 0</code>), symmetric 8×8 patch layout, 8 gold hex SMA RF ports, and 64-channel phase pillar seating</sub>
 </p>
@@ -262,7 +262,7 @@ def compute_array_factor_grid(spec, theta, phi, theta0, phi0) -> np.ndarray:
 <summary>Expand Starter Example Scene: <code>brass_orrery</code> Brass Mechanical Orrery (1080p Cycles OptiX · 128 spp)</summary>
 <br />
 <p align="center">
-  <img src="./docs/media/brass_orrery_hero.png" alt="Brass Mechanical Orrery on Architect Desk 1080p Cycles OptiX Render" width="90%" />
+  <img src="./docs/media/brass_orrery_hero.webp" alt="Brass Mechanical Orrery on Architect Desk 1080p Cycles OptiX Render" width="90%" />
   <br />
   <sub><b><code>brass_orrery</code> (<code>example</code> tier · <code>929 LOC</code>)</b>: Demonstrates <code>bkit</code> spatial grounding audits, procedural gears, orbital animation, and MCP hot-reload—rendered at <code>1920×1080</code> / 128 spp Cycles OptiX in <code>12 s</code></sub>
 </p>

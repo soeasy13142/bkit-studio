@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Changed
+- **README 展示媒体 WebP 瘦身优化（`docs/media/`）**：将 9 张静态 PNG（`11.05 MB`）无损感转为 WebP（`0.88 MB`，`-92.0%`），并将 2 张 60 帧 GIF（`13.35 MB`）升级为全 120 帧 `@ 24fps` 真彩动态 WebP（`2.28 MB`，`-83.0%`）；README 总图片体积从 `24.39 MB` 降至 `3.16 MB`（`-87.1%`），同步更新 `README.md` 与 `README.en.md` 引用。
+
 ### Planned
 - **Track 3 — 程序化百万面结构生成（`bkit.procedural`）**：基于实例化与 Geometry Nodes 编译器的粗野主义科研前哨站、模块化轨道空间站与折叠城市生成器。
 - **音频频谱驱动磁流体雕塑（`bkit.fields`）**：基于 FFT 频谱驱动 Rosensweig 尖峰不稳定性液面与黑铬薄膜干涉着色器。
