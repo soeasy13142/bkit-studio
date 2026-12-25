@@ -1,6 +1,8 @@
 # Blender 4.2–5.x `bpy` 避坑手册
 
-本文档记录在 `mcp-for-blender` 环境下驱动用户本机 Blender 时的高频陷阱与推荐写法。
+[返回项目主页](../README.md) · [架构设计指南](./architecture.md) · [场景工程工作流](./scene-workflow.md)
+
+本文档记录在无头 CLI 与 `mcp-for-blender` 环境下驱动本机 Blender 4.2–5.3+ 时实机踩坑总结出的高频陷阱与工程推荐写法。
 
 ## 1. 着色器节点按 `type` 查找，禁用本地化 `.name`
 
